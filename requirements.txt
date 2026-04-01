@@ -1,0 +1,8 @@
+# Core data validation — powers ArticleRecord in app/models.py
+pydantic>=2.0
+
+# PostgreSQL driver — lets Python connect to and query PostgreSQL
+psycopg2-binary
+
+# Reads .env files into environment variables — used by app/config.py
+python-dotenv

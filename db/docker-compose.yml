@@ -1,0 +1,30 @@
+# docker-compose.yml
+# This file tells Docker how to run a local PostgreSQL database with pgvector.
+# Run it from the project root with:
+# docker compose -f db/docker-compose.yml --env-file .env up -d
+
+services:
+  db:
+    # pgvector/pgvector is a ready-made PostgreSQL image that already has
+    # the pgvector extension installed. pg16 = PostgreSQL version 16.
+    image: pgvector/pgvector:pg16
+
+    # Map port 5432 on your Mac to port 5432 inside the container.
+    # Format is "host_port:container_port"
+    ports:
+      - "5432:5432"
+
+    # Load environment variables from the .env file in the project root.
+    # env_file tells Docker to read that file directly, so it works regardless
+    # of which folder you run the command from.
+    env_file:
+      - ../.env
+
+    # A named volume keeps your data alive even if the container is stopped or removed.
+    # Without this, all data is lost when the container stops.
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+# Declare the named volume so Docker knows to manage it.
+volumes:
+  pgdata:
